@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f3e5ff,#e9d5ff);
+min-height:100vh;
+overflow-x:hidden;
+color:#4b2168;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+text-align:center;
+}
+
+.hero{
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:1.2rem;
+opacity:.9;
+}
+
+.card{
+background:white;
+border-radius:25px;
+padding:30px;
+margin:25px 0;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.time-box{
+background:#c084fc;
+color:white;
+padding:15px;
+border-radius:15px;
+min-width:90px;
+}
+
+.time-box span{
+font-size:2rem;
+font-weight:bold;
+display:block;
+}
+
+.btn{
+background:#a855f7;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:50px;
+cursor:pointer;
+margin:10px;
+font-size:1rem;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#9333ea;
+}
+
+.surprise{
+display:none;
+margin-top:20px;
+font-size:1.2rem;
+font-weight:600;
+animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+footer{
+padding:30px;
+font-size:.9rem;
+}
+
+.heart{
+position:fixed;
+color:#d946ef;
+pointer-events:none;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+.love-letter{
+line-height:1.8;
+font-size:1.1rem;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2.2rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<section class="hero">
+<h1>💜 To My Beautiful Girlfriend 💜</h1>
+<p>You make every day brighter, every smile bigger, and every moment special.</p>
+</section>
+
+<div class="card">
+<h2>❤️ A Message For You ❤️</h2>
+
+<p class="love-letter">
+My love,
+
+Every moment with you feels like a blessing.
+You make my world brighter, my heart happier,
+and my future something I look forward to.
+
+No matter how many days pass, I will always
+be grateful for having you in my life.
+
+You are my favorite person, my happiness,
+and the most beautiful surprise life has ever given me.
+
+I love you more than words can ever explain. 💜
+</p>
+</div>
+
+<div class="card">
+<h2>🎂 Birthday Countdown 🎂</h2>
+<p>Counting down until your special day (April 11)</p>
+
+<div class="countdown">
+<div class="time-box">
+<span id="days">0</span>
+Days
+</div>
+
+<div class="time-box">
+<span id="hours">0</span>
+Hours
+</div>
+
+<div class="time-box">
+<span id="minutes">0</span>
+Minutes
+</div>
+
+<div class="time-box">
+<span id="seconds">0</span>
+Seconds
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🎁 Special Surprises 🎁</h2>
+
+<button class="btn" onclick="show1()">
+Open Surprise #1
+</button>
+
+<button class="btn" onclick="show2()">
+Open Surprise #2
+</button>
+
+<button class="btn" onclick="show3()">
+Open Surprise #3
+</button>
+
+<div id="s1" class="surprise">
+💜 You are the best thing that has ever happened to me.
+</div>
+
+<div id="s2" class="surprise">
+🌹 If I could choose again, I'd still choose you every single time.
+</div>
+
+<div id="s3" class="surprise">
+✨ Hidden Message: I can't wait to make more memories with you.
+</div>
+
+</div>
+
+<div class="card">
+<h2>💖 Reasons I Love You 💖</h2>
+
+<p>
+🥰 Your smile<br><br>
+🌹 Your kindness<br><br>
+💜 Your beautiful heart<br><br>
+✨ The way you make every day special<br><br>
+❤️ Simply because you're YOU
+</p>
+</div>
+
+<footer>
+Made with ❤️ especially for you
+</footer>
+
+</div>
+
+<script>
+function show1(){
+document.getElementById("s1").style.display="block";
+}
+
+function show2(){
+document.getElementById("s2").style.display="block";
+}
+
+function show3(){
+document.getElementById("s3").style.display="block";
+}
+
+function updateCountdown(){
+
+const now = new Date();
+let year = now.getFullYear();
+
+let birthday = new Date(year,3,11);
+
+if(now > birthday){
+birthday = new Date(year+1,3,11);
+}
+
+const diff = birthday - now;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+const seconds = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("days").innerText = days;
+document.getElementById("hours").innerText = hours;
+document.getElementById("minutes").innerText = minutes;
+document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function createHeart(){
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="💜";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
